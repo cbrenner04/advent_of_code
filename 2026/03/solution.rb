@@ -26,6 +26,9 @@ combos.each do |a, b|
   x_diff = b[0] - a[0]
   y_diff = b[1] - a[1]
 
+  # only move right and down
+  next unless x_diff > 0 && y_diff >= 0
+
   turn = [-y_diff, x_diff]
   c = [b[0] + turn[0], b[1] + turn[1]]
   d = [a[0] + turn[0], a[1] + turn[1]]
@@ -33,4 +36,4 @@ combos.each do |a, b|
   count += 1 if nodes.member?(c) && nodes.member?(d)
 end
 
-p count / 2
+p count
